@@ -5,14 +5,14 @@ export default function HomePage({ data = {}, onNavigate }) {
   const canvasRef = useRef(null);
   const [activeLine, setActiveLine] = useState(0);
 
-  // Exact data fallbacks matching the screenshot
+  // Exact data fallbacks tailored for an entry-level developer
   const userName = data?.name ? data.name.toUpperCase() : "FAIZAN";
-  const userSubtitle = data?.subtitle || "Building scalable backend architectures, automated data pipelines, and responsive web applications with precision.";
+  const userSubtitle = data?.subtitle || "Building responsive web applications, REST APIs, and database-driven features with clean, maintainable code.";
   
   const metricsList = Array.isArray(data?.metrics) && data.metrics.length > 0 ? data.metrics : [
     { label: "CORE TECH", value: "3+" },
     { label: "PROJECTS", value: "5+" },
-    { label: "YEARS EXP", value: "Fresher" }
+    { label: "YEARS EXP", value: "1+" }
   ];
 
   // Seamless navigation handler
@@ -76,7 +76,7 @@ export default function HomePage({ data = {}, onNavigate }) {
     };
   }, []);
 
-  // 2. ACTIVE CODE INSPECTOR HIGHLIGHT LOOP
+  // 2. ACTIVE CODE INSPECTOR HIGHLIGHT LOOP (Relatable Beginner React/JS Code)
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveLine((prev) => (prev + 1) % 5);
@@ -85,17 +85,17 @@ export default function HomePage({ data = {}, onNavigate }) {
   }, []);
 
   const codeLines = [
-    { num: "01", code: 'import { System } from "@core/kernel";' },
-    { num: "02", code: 'const engine = new System.Pipeline({ async: true });' },
-    { num: "03", code: 'await engine.deployNodes(["REST", "GraphQL", "gRPC"]);' },
-    { num: "04", code: 'console.log("System status: 100% Operational");' },
-    { num: "05", code: 'export default engine.init();' }
+    { num: "01", code: 'import React, { useState, useEffect } from "react";' },
+    { num: "02", code: 'const [projects, setProjects] = useState([]);' },
+    { num: "03", code: 'const res = await fetch("/api/projects");' },
+    { num: "04", code: 'const data = await res.json();' },
+    { num: "05", code: 'console.log("Status: Ready to build and learn!");' }
   ];
 
   const systemLogs = [
-    { time: '08:20:12', status: 'OK', log: 'API Gateway active on port 5000' },
-    { time: '08:20:15', status: 'INFO', log: 'Database connection pool initialized [PostgreSQL]' },
-    { time: '08:20:18', status: 'SUCCESS', log: 'Frontend build synced across CDN nodes' },
+    { time: '10:00:00', status: 'OK', log: 'Vite dev server running on http://localhost:5173' },
+    { time: '10:00:02', status: 'INFO', log: 'Connected to MongoDB Atlas database cluster' },
+    { time: '10:00:05', status: 'SUCCESS', log: 'REST API endpoints verified via Postman' },
   ];
 
   return (
@@ -122,7 +122,7 @@ export default function HomePage({ data = {}, onNavigate }) {
           <div className="lg:col-span-7 space-y-4 sm:space-y-6">
             <span className="font-mono text-cyan-400 text-[11px] sm:text-xs tracking-widest uppercase flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-              // ARCHITECTURE & DEVELOPMENT
+              // ENTRY-LEVEL / JUNIOR DEVELOPER
             </span>
             
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
@@ -130,7 +130,7 @@ export default function HomePage({ data = {}, onNavigate }) {
             </h1>
             
             <p className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 leading-snug">
-              FULL-STACK DEVELOPER BUILDING SCALABLE SYSTEMS.
+              ASPIRING FULL-STACK DEVELOPER.
             </p>
             
             <p className="text-slate-300 text-xs sm:text-sm lg:text-base leading-relaxed font-light max-w-2xl">
@@ -156,16 +156,16 @@ export default function HomePage({ data = {}, onNavigate }) {
             </div>
           </div>
 
-          {/* LIVE CODE EXECUTION BOX (KernelWorker.ts) */}
+          {/* LIVE CODE EXECUTION BOX (App.jsx) */}
           <div className="lg:col-span-5 backdrop-blur-2xl bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 shadow-2xl font-mono text-xs space-y-3 mt-4 lg:mt-0">
             <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
                 <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
-                <span className="text-slate-400 text-[10px] ml-2">KernelWorker.ts</span>
+                <span className="text-slate-400 text-[10px] ml-2">App.jsx</span>
               </div>
-              <span className="text-emerald-400 text-[10px] animate-pulse">● EXECUTING</span>
+              <span className="text-emerald-400 text-[10px] animate-pulse">● RUNNING</span>
             </div>
 
             <div className="space-y-1.5 py-1">
@@ -186,20 +186,20 @@ export default function HomePage({ data = {}, onNavigate }) {
             <div className="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-3 text-[10px] text-slate-400">
               <div>
                 <div className="flex justify-between mb-1">
-                  <span>CPU THREADS</span>
-                  <span className="text-cyan-400">38%</span>
+                  <span>DEV SERVER</span>
+                  <span className="text-cyan-400">ACTIVE</span>
                 </div>
                 <div className="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-cyan-400 h-1.5 rounded-full w-[38%] animate-pulse"></div>
+                  <div className="bg-cyan-400 h-1.5 rounded-full w-[100%] animate-pulse"></div>
                 </div>
               </div>
               <div>
                 <div className="flex justify-between mb-1">
-                  <span>LATENCY</span>
-                  <span className="text-emerald-400">14ms</span>
+                  <span>BUILD STATUS</span>
+                  <span className="text-emerald-400">PASSING</span>
                 </div>
                 <div className="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-emerald-400 h-1.5 rounded-full w-[85%]"></div>
+                  <div className="bg-emerald-400 h-1.5 rounded-full w-[100%]"></div>
                 </div>
               </div>
             </div>
@@ -208,7 +208,7 @@ export default function HomePage({ data = {}, onNavigate }) {
         </div>
       </section>
 
-      {/* METRICS ROW - Side-by-side on desktop (exact screenshot match), stacked on mobile */}
+      {/* METRICS ROW */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 w-full font-mono">
         {metricsList.map((m, index) => (
           <div key={index} className="backdrop-blur-2xl bg-slate-900/30 border border-cyan-500/20 p-4 sm:p-6 rounded-2xl flex items-center justify-between shadow-[0_0_20px_rgba(0,0,0,0.3)] hover:border-cyan-400/40 transition">
@@ -228,9 +228,9 @@ export default function HomePage({ data = {}, onNavigate }) {
           <div className="flex items-center justify-between border-b border-slate-800 pb-3 font-mono text-xs text-cyan-400">
             <span className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              // SYSTEM_DIAGNOSTICS_STREAM
+              // LOCAL_ENVIRONMENT_CONSOLE
             </span>
-            <span className="text-slate-500 text-[10px] sm:text-xs">TTY_PORT: 8080</span>
+            <span className="text-slate-500 text-[10px] sm:text-xs">PORT: 5173</span>
           </div>
 
           <div className="space-y-2.5 font-mono text-xs">
@@ -247,10 +247,10 @@ export default function HomePage({ data = {}, onNavigate }) {
         {/* CURRENT FOCUS HUD */}
         <div className="lg:col-span-5 backdrop-blur-2xl bg-slate-900/40 border border-cyan-500/20 p-5 sm:p-6 rounded-3xl space-y-4 flex flex-col justify-between">
           <div className="space-y-2 font-mono">
-            <span className="text-[11px] text-purple-400 uppercase tracking-widest font-bold block">// CURRENT_DEVELOPMENT_FOCUS</span>
-            <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">Distributed Microservices & Async Pipelines</h3>
+            <span className="text-[11px] text-purple-400 uppercase tracking-widest font-bold block">// CURRENT_LEARNING_GOALS</span>
+            <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">Full-Stack MERN Development</h3>
             <p className="text-xs text-slate-400 leading-relaxed font-sans sm:font-mono">
-              Currently engineering high-throughput backend services and event-driven data streaming engines with Python and Node.js.
+              Consistently practicing full-stack web development, building CRUD applications, managing state with React, and implementing RESTful APIs with Node.js and MongoDB.
             </p>
           </div>
 
@@ -260,7 +260,7 @@ export default function HomePage({ data = {}, onNavigate }) {
               onClick={handleNav('/stack', 'stack')} 
               className="inline-flex items-center gap-2 text-xs font-mono text-cyan-300 hover:text-cyan-200 transition"
             >
-              VIEW FULL INFRASTRUCTURE ➔
+              VIEW FULL TECH STACK ➔
             </Link>
           </div>
         </div>
