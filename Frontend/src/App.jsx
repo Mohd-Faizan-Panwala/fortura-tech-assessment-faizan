@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import HomePage from './pages/Home';
 import AboutPage from './pages/About';
 import StackPage from './pages/Stack';
@@ -6,7 +7,7 @@ import ProjectsPage from './pages/Projects';
 import ContactPage from './pages/Contact';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState('home');
+  const location = useLocation();
 
   const portfolioData = {
     name: "FAIZAN",
@@ -17,12 +18,12 @@ export default function App() {
       { label: "PROJECTS", value: "5+" },
       { label: "YEARS EXP", value: "Fresher" }
     ],
-    email: "faizanpanwala110@gamil.com"
+    email: "faizanpanwala110@gmail.com"
   };
 
   const navItems = [
     { 
-      id: 'home', 
+      path: '/', 
       label: 'HOME', 
       icon: (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -31,7 +32,7 @@ export default function App() {
       )
     },
     { 
-      id: 'about', 
+      path: '/about', 
       label: 'ABOUT', 
       icon: (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -40,7 +41,7 @@ export default function App() {
       )
     },
     { 
-      id: 'stack', 
+      path: '/stack', 
       label: 'STACK', 
       icon: (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -49,7 +50,7 @@ export default function App() {
       )
     },
     { 
-      id: 'projects', 
+      path: '/projects', 
       label: 'PROJECTS', 
       isGlowing: true,
       icon: (
@@ -59,7 +60,7 @@ export default function App() {
       )
     },
     { 
-      id: 'contact', 
+      path: '/contact', 
       label: 'CONTACT', 
       icon: (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -69,74 +70,76 @@ export default function App() {
     }
   ];
 
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home': return <HomePage data={portfolioData} onNavigate={setCurrentPage} />;
-      case 'about': return <AboutPage data={portfolioData} />;
-      case 'stack': return <StackPage data={portfolioData} />;
-      case 'projects': return <ProjectsPage data={portfolioData} />;
-      case 'contact': return <ContactPage data={portfolioData} />;
-      default: return <HomePage data={portfolioData} onNavigate={setCurrentPage} />;
-    }
-  };
-
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 selection:bg-cyan-500/30 font-sans flex flex-col antialiased w-full overflow-x-hidden">
       
-      {/* DESKTOP HEADER - Fluid Width Across Desktop Displays */}
-      <header className="hidden md:flex justify-between items-center px-6 lg:px-12 xl:px-16 2xl:px-24 py-6 w-full mx-auto">
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-emerald-500/30 text-emerald-400 font-mono text-xs">
+      {/* BACKGROUND Cyber Grid Overlay */}
+      <div className="fixed inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none"></div>
+
+      {/* DESKTOP HEADER */}
+      <header className="hidden md:flex justify-between items-center px-6 lg:px-12 xl:px-16 2xl:px-24 py-6 w-full mx-auto relative z-20">
+        <Link to="/" className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-emerald-500/30 text-emerald-400 font-mono text-xs hover:border-emerald-400/60 transition shadow-[0_0_15px_rgba(16,185,129,0.15)]">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>Available for engineering roles</span>
-        </div>
+        </Link>
         
         <nav className="flex items-center gap-8 font-mono text-xs font-semibold tracking-widest">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setCurrentPage(item.id)}
-              className={
-                item.isGlowing
-                  ? `transition duration-300 pb-1 border-b-2 text-pink-400 font-bold drop-shadow-[0_0_12px_rgba(236,72,153,0.9)] animate-pulse border-transparent hover:text-pink-300 ${
-                      currentPage === item.id ? 'border-pink-500' : ''
-                    }`
-                  : `transition duration-300 hover:text-cyan-400 pb-1 border-b-2 ${
-                      currentPage === item.id ? 'text-cyan-400 border-cyan-400' : 'text-slate-400 border-transparent'
-                    }`
-              }
-            >
-              {item.label}
-            </button>
-          ))}
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={
+                  item.isGlowing
+                    ? `transition duration-300 pb-1 border-b-2 text-pink-400 font-bold drop-shadow-[0_0_12px_rgba(236,72,153,0.9)] animate-pulse border-transparent hover:text-pink-300 ${
+                        isActive ? 'border-pink-500' : ''
+                      }`
+                    : `transition duration-300 hover:text-cyan-400 pb-1 border-b-2 ${
+                        isActive ? 'text-cyan-400 border-cyan-400' : 'text-slate-400 border-transparent'
+                      }`
+                }
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       </header>
 
       {/* MOBILE TOP HEADER */}
-      <div className="md:hidden flex justify-between items-center px-5 pt-5 pb-2 w-full mx-auto">
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => setCurrentPage('home')}>
+      <div className="md:hidden flex justify-between items-center px-5 pt-5 pb-2 w-full mx-auto relative z-20">
+        <Link to="/" className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>
           <span className="font-mono font-bold text-white tracking-widest text-xs">FAIZAN.</span>
-        </div>
+        </Link>
         <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px]">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>AVAILABLE</span>
         </div>
       </div>
 
-      {/* MAIN CONTENT CONTAINER */}
-      <main className="flex-grow w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pt-2 sm:pt-4 pb-28 md:pb-12">
-        {renderPage()}
+      {/* MAIN CONTENT ROUTER */}
+      <main className="grow w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pt-2 sm:pt-4 pb-28 md:pb-12 relative z-10">
+        <Routes>
+          <Route path="/" element={<HomePage data={portfolioData} />} />
+          <Route path="/about" element={<AboutPage data={portfolioData} />} />
+          <Route path="/stack" element={<StackPage data={portfolioData} />} />
+          <Route path="/projects" element={<ProjectsPage data={portfolioData} />} />
+          <Route path="/contact" element={<ContactPage data={portfolioData} />} />
+          <Route path="*" element={<HomePage data={portfolioData} />} />
+        </Routes>
       </main>
 
       {/* MOBILE BOTTOM NAVIGATION DOCK */}
       <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 px-4 pb-5 pt-2 pointer-events-none">
         <div className="bg-slate-900/90 backdrop-blur-2xl border border-cyan-500/30 rounded-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.8)] p-1.5 pointer-events-auto flex justify-around items-center max-w-md mx-auto">
           {navItems.map((item) => {
-            const isActive = currentPage === item.id;
+            const isActive = location.pathname === item.path;
             return (
-              <button
-                key={item.id}
-                onClick={() => setCurrentPage(item.id)}
+              <Link
+                key={item.path}
+                to={item.path}
                 className={`relative flex flex-col items-center justify-center w-12 h-12 rounded-2xl transition-all duration-300 ${
                   item.isGlowing
                     ? 'text-pink-400 font-bold drop-shadow-[0_0_10px_rgba(236,72,153,0.9)] animate-pulse'
@@ -156,7 +159,7 @@ export default function App() {
                 <span className={`text-[7px] font-mono mt-0.5 font-bold tracking-wider ${item.isGlowing ? 'text-pink-300' : isActive ? 'opacity-100 text-cyan-300' : 'opacity-60'}`}>
                   {item.label}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>

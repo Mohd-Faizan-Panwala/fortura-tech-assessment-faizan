@@ -1,14 +1,9 @@
 import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 
-// =========================================================
-// ⚙️ PASTE YOUR EMAILJS KEYS HERE
-// =========================================================
-const SERVICE_ID = 'YOUR_SERVICE_ID';   // e.g., 'service_abc123'
-const TEMPLATE_ID = 'YOUR_TEMPLATE_ID'; // e.g., 'template_xyz456'
-const PUBLIC_KEY = 'YOUR_PUBLIC_KEY';   // e.g., 'user_pk_789xyz'
-// =========================================================
-
+const SERVICE_ID = 'service_bml6hg5';  
+const TEMPLATE_ID = 'template_b7avn86'; 
+const PUBLIC_KEY = '9XbGswXjLhRd_mHZO';   
 export default function ContactPage({ data }) {
   const formRef = useRef(null);
   const [status, setStatus] = useState(''); // 'sending', 'success', 'error'
