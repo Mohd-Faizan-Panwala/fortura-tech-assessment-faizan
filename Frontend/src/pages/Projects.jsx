@@ -9,8 +9,8 @@ export default function ProjectsPage() {
       desc: "A full-stack enterprise task and workforce management application with strict hierarchical role privileges, cloud database persistence, and team member oversight.",
       tech: ["React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Mongoose"],
       concept: "Hierarchical RBAC, Cloud DB Sync & Responsive UI",
-      githubUrl: "",
-      liveDemoUrl: ""
+      githubUrl: "https://github.com/Mohd-Faizan-Panwala/enterprise-task-tracker.git",
+      liveDemoUrl: "https://enterprise-task-tracker-qayoqxerc-faizan-e1c9.vercel.app/dashboard"
     },
     {
       title: "LootBaazar Admin Dashboard",
