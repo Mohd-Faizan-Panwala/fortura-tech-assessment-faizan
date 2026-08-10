@@ -10,7 +10,7 @@ export default function ProjectsPage() {
       tech: ["React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Mongoose"],
       concept: "Hierarchical RBAC, Cloud DB Sync & Responsive UI",
       githubUrl: "https://github.com/Mohd-Faizan-Panwala/enterprise-task-tracker.git",
-      liveDemoUrl: "https://enterprise-task-tracker-qayoqxerc-faizan-e1c9.vercel.app/dashboard"
+      liveDemoUrl: "https://enterprise-task-tracker-qayoqxerc-faizan-e1c9.vercel.app"
     },
     {
       title: "LootBaazar Admin Dashboard",
