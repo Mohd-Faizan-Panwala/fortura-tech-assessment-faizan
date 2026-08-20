@@ -16,7 +16,7 @@ export default function App() {
     metrics: [
       { label: "CORE TECH", value: "3+" },
       { label: "PROJECTS", value: "5+" },
-      { label: "YEARS EXP", value: "Fresher" }
+      { label: "YEARS EXP", value: "1+" }
     ],
     email: "faizanpanwala110@gmail.com"
   };
