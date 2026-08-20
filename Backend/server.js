@@ -17,7 +17,7 @@ app.get('/api/profile', (req, res) => {
     metrics: [
       { value: "3+", label: "Core Tech" },
       { value: "5+", label: "Projects" },
-      { value: "Fresher", label: "Years Exp" }
+      { value: "1+", label: "Years Exp" }
     ],
     skills: {
       Languages: ["Python", "JavaScript", "TypeScript", "SQL"],
